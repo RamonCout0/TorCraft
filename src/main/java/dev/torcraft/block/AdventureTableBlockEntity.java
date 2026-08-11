@@ -257,10 +257,10 @@ public class AdventureTableBlockEntity extends BlockEntity {
      * O holograma sobe acima do bloco, entao a caixa de render precisa acompanhar.
      *
      * <p>Sem isso a mesa some da tela assim que o bloco de 1x1 sai do campo de visao,
-     * mesmo com o tabuleiro ainda aparecendo.
+     * mesmo com o tabuleiro ainda aparecendo. Usada pelo {@link dev.torcraft.client.AdventureTableRenderer},
+     * que e quem de fato declara a caixa de render pro NeoForge.
      */
-    @Override
-    public AABB getRenderBoundingBox() {
+    public AABB renderBoundingBox() {
         BlockPos pos = getBlockPos();
         double half = HOLOGRAM_SIZE / 2.0 + 0.5;
         return new AABB(

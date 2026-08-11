@@ -9,6 +9,12 @@ pluginManagement {
     }
 }
 
+plugins {
+    // Baixa automaticamente um JDK 21 se nenhum estiver instalado, para o
+    // toolchain do build.gradle nao depender de instalacao manual.
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
 rootProject.name = 'TorCraft'
 
 // O núcleo de regras vive num subprojeto sem Minecraft no classpath.

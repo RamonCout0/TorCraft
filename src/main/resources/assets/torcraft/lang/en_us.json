@@ -1,0 +1,18 @@
+{
+  "itemGroup.torcraft.main": "TorCraft",
+  "block.torcraft.adventure_table": "Adventure Table",
+
+  "command.torcraft.roll.invalid": "Invalid expression: %s",
+  "command.torcraft.roll.result": "%s rolled %s %s = %s",
+  "command.torcraft.roll.critical": " - CRITICAL HIT!",
+  "command.torcraft.roll.fumble": " - CRITICAL FUMBLE!",
+
+  "message.torcraft.board.empty_cell": "That cell is empty.",
+  "message.torcraft.board.not_yours": "%s is not your token.",
+  "message.torcraft.board.grabbed": "You picked up %s.",
+  "message.torcraft.board.removed": "%s was removed.",
+  "message.torcraft.board.out_of_bounds": "That doesn't fit on the board.",
+  "message.torcraft.board.occupied": "That cell is already occupied.",
+  "message.torcraft.board.unknown_token": "That token no longer exists.",
+  "message.torcraft.board.board_full": "The board is full."
+}

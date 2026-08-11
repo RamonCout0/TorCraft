@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4f;
 
 import java.util.UUID;
@@ -123,5 +124,11 @@ public class AdventureTableRenderer implements BlockEntityRenderer<AdventureTabl
     @Override
     public int getViewDistance() {
         return 32;
+    }
+
+    /** O holograma sobe acima do bloco de 1x1; sem isso a mesa some da tela cedo demais. */
+    @Override
+    public AABB getRenderBoundingBox(AdventureTableBlockEntity table) {
+        return table.renderBoundingBox();
     }
 }

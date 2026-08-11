@@ -35,9 +35,6 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet sourceSets.main
-            // O core precisa ser visto como parte do mod em dev, senao as
-            // classes ficam fora do escopo do mod na hora de rodar.
-            sourceSet project(':core').sourceSets.main
         }
     }
 }
@@ -48,6 +45,22 @@ repositories {
 
 dependencies {
     implementation project(':core')
+}
+
+// O moddev-gradle recusa dois source sets chamados "main" no mesmo mod, mesmo
+// vindo de projetos diferentes — por isso o core nao pode entrar como um
+// segundo `sourceSet` em `mods { }` (isso e o que dava "Duplicate source set
+// 'main'"). Em vez disso, as classes compiladas do core sao copiadas para
+// dentro da propria pasta de saida do "main" deste projeto: quem le
+// sourceSets.main (incluindo o moddev-gradle, em dev) enxerga uma coisa so,
+// sem precisar saber que o core existe como projeto separado.
+tasks.register('mergeCoreClasses', Sync) {
+    dependsOn ':core:classes'
+    from project(':core').sourceSets.main.output.classesDirs
+    into sourceSets.main.output.classesDirs.singleFile
+}
+tasks.named('classes') {
+    dependsOn 'mergeCoreClasses'
 }
 
 // O jar publicado precisa carregar as classes do core dentro dele.

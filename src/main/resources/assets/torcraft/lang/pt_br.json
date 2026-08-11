@@ -1,0 +1,18 @@
+{
+  "itemGroup.torcraft.main": "TorCraft",
+  "block.torcraft.adventure_table": "Mesa de Aventuras",
+
+  "command.torcraft.roll.invalid": "Expressao invalida: %s",
+  "command.torcraft.roll.result": "%s rolou %s %s = %s",
+  "command.torcraft.roll.critical": " - ACERTO CRITICO!",
+  "command.torcraft.roll.fumble": " - FALHA CRITICA!",
+
+  "message.torcraft.board.empty_cell": "Essa casa esta vazia.",
+  "message.torcraft.board.not_yours": "%s nao e sua peca.",
+  "message.torcraft.board.grabbed": "Voce pegou %s.",
+  "message.torcraft.board.removed": "%s foi removida.",
+  "message.torcraft.board.out_of_bounds": "Nao cabe no tabuleiro.",
+  "message.torcraft.board.occupied": "Essa casa ja esta ocupada.",
+  "message.torcraft.board.unknown_token": "Essa peca nao existe mais.",
+  "message.torcraft.board.board_full": "O tabuleiro esta cheio."
+}
