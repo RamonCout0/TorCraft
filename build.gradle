@@ -54,10 +54,16 @@ dependencies {
 // dentro da propria pasta de saida do "main" deste projeto: quem le
 // sourceSets.main (incluindo o moddev-gradle, em dev) enxerga uma coisa so,
 // sem precisar saber que o core existe como projeto separado.
-tasks.register('mergeCoreClasses', Sync) {
+tasks.register('mergeCoreClasses', Copy) {
+    // Copy, nao Sync: Sync apaga do destino tudo que nao vier da origem, e o
+    // destino aqui e a mesma pasta das classes do proprio mod (TorCraft.class,
+    // TCBlocks.class...). Um Sync rodando depois do compileJava apagava essas
+    // classes, e o mod "carregava" com nada registrado — bloco e item sumiam
+    // sem crash nenhum pra avisar.
     dependsOn ':core:classes'
     from project(':core').sourceSets.main.output.classesDirs
     into sourceSets.main.output.classesDirs.singleFile
+    mustRunAfter tasks.named('compileJava')
 }
 tasks.named('classes') {
     dependsOn 'mergeCoreClasses'
