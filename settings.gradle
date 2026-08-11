@@ -1,0 +1,16 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+        maven {
+            name = 'NeoForged'
+            url = 'https://maven.neoforged.net/releases'
+        }
+    }
+}
+
+rootProject.name = 'TorCraft'
+
+// O núcleo de regras vive num subprojeto sem Minecraft no classpath.
+// Isso não é convenção: é impossível importar net.minecraft lá dentro.
+include 'core'

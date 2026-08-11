@@ -1,0 +1,85 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/dark_oak_planks",
+    "top": "minecraft:block/dark_oak_planks",
+    "cloth": "minecraft:block/green_wool",
+    "leg": "minecraft:block/dark_oak_log"
+  },
+  "elements": [
+    {
+      "__comment": "tampo",
+      "from": [0, 10, 0],
+      "to": [16, 12, 16],
+      "faces": {
+        "north": { "texture": "#top", "uv": [0, 0, 16, 2] },
+        "south": { "texture": "#top", "uv": [0, 0, 16, 2] },
+        "west":  { "texture": "#top", "uv": [0, 0, 16, 2] },
+        "east":  { "texture": "#top", "uv": [0, 0, 16, 2] },
+        "up":    { "texture": "#top", "uv": [0, 0, 16, 16] },
+        "down":  { "texture": "#top", "uv": [0, 0, 16, 16] }
+      }
+    },
+    {
+      "__comment": "feltro do tabuleiro, um degrau acima do tampo",
+      "from": [1, 12, 1],
+      "to": [15, 13, 15],
+      "faces": {
+        "north": { "texture": "#cloth", "uv": [1, 0, 15, 1] },
+        "south": { "texture": "#cloth", "uv": [1, 0, 15, 1] },
+        "west":  { "texture": "#cloth", "uv": [1, 0, 15, 1] },
+        "east":  { "texture": "#cloth", "uv": [1, 0, 15, 1] },
+        "up":    { "texture": "#cloth", "uv": [1, 1, 15, 15] },
+        "down":  { "texture": "#cloth", "uv": [1, 1, 15, 15] }
+      }
+    },
+    {
+      "__comment": "pe noroeste",
+      "from": [1, 0, 1],
+      "to": [3, 10, 3],
+      "faces": {
+        "north": { "texture": "#leg", "uv": [1, 6, 3, 16] },
+        "south": { "texture": "#leg", "uv": [1, 6, 3, 16] },
+        "west":  { "texture": "#leg", "uv": [1, 6, 3, 16] },
+        "east":  { "texture": "#leg", "uv": [1, 6, 3, 16] },
+        "down":  { "texture": "#leg", "uv": [1, 1, 3, 3] }
+      }
+    },
+    {
+      "__comment": "pe nordeste",
+      "from": [13, 0, 1],
+      "to": [15, 10, 3],
+      "faces": {
+        "north": { "texture": "#leg", "uv": [13, 6, 15, 16] },
+        "south": { "texture": "#leg", "uv": [13, 6, 15, 16] },
+        "west":  { "texture": "#leg", "uv": [13, 6, 15, 16] },
+        "east":  { "texture": "#leg", "uv": [13, 6, 15, 16] },
+        "down":  { "texture": "#leg", "uv": [13, 1, 15, 3] }
+      }
+    },
+    {
+      "__comment": "pe sudoeste",
+      "from": [1, 0, 13],
+      "to": [3, 10, 15],
+      "faces": {
+        "north": { "texture": "#leg", "uv": [1, 6, 3, 16] },
+        "south": { "texture": "#leg", "uv": [1, 6, 3, 16] },
+        "west":  { "texture": "#leg", "uv": [1, 6, 3, 16] },
+        "east":  { "texture": "#leg", "uv": [1, 6, 3, 16] },
+        "down":  { "texture": "#leg", "uv": [1, 13, 3, 15] }
+      }
+    },
+    {
+      "__comment": "pe sudeste",
+      "from": [13, 0, 13],
+      "to": [15, 10, 15],
+      "faces": {
+        "north": { "texture": "#leg", "uv": [13, 6, 15, 16] },
+        "south": { "texture": "#leg", "uv": [13, 6, 15, 16] },
+        "west":  { "texture": "#leg", "uv": [13, 6, 15, 16] },
+        "east":  { "texture": "#leg", "uv": [13, 6, 15, 16] },
+        "down":  { "texture": "#leg", "uv": [13, 13, 15, 15] }
+      }
+    }
+  ]
+}
