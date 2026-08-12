@@ -1,6 +1,14 @@
 {
   "itemGroup.torcraft.main": "TorCraft",
   "block.torcraft.adventure_table": "Adventure Table",
+  "block.torcraft.adventure_table_extension": "Adventure Table",
+  "item.torcraft.terrain_wand": "Terrain Wand",
+  "item.torcraft.die_d4": "d4 Die",
+  "item.torcraft.die_d6": "d6 Die",
+  "item.torcraft.die_d8": "d8 Die",
+  "item.torcraft.die_d10": "d10 Die",
+  "item.torcraft.die_d12": "d12 Die",
+  "item.torcraft.die_d20": "d20 Die",
 
   "command.torcraft.roll.invalid": "Invalid expression: %s",
   "command.torcraft.roll.result": "%s rolled %s %s = %s",
@@ -14,5 +22,12 @@
   "message.torcraft.board.out_of_bounds": "That doesn't fit on the board.",
   "message.torcraft.board.occupied": "That cell is already occupied.",
   "message.torcraft.board.unknown_token": "That token no longer exists.",
-  "message.torcraft.board.board_full": "The board is full."
+  "message.torcraft.board.board_full": "The board is full.",
+  "message.torcraft.board.not_holding": "You aren't holding a token.",
+  "message.torcraft.board.invalid_color": "Invalid color: %s. Use a hex value like FF8800.",
+
+  "message.torcraft.table.no_space": "There isn't enough clear space for a 3x3 table here.",
+
+  "message.torcraft.terrain.not_master": "Only this table's Game Master can reshape the terrain.",
+  "message.torcraft.terrain.reset": "The terrain above the table has been prepared."
 }

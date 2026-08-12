@@ -18,7 +18,16 @@ public final class TCCreativeTabs {
     public static final Supplier<CreativeModeTab> MAIN = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.torcraft.main"))
             .icon(() -> new ItemStack(TCItems.ADVENTURE_TABLE.get()))
-            .displayItems((parameters, output) -> output.accept(TCItems.ADVENTURE_TABLE.get()))
+            .displayItems((parameters, output) -> {
+                output.accept(TCItems.ADVENTURE_TABLE.get());
+                output.accept(TCItems.TERRAIN_WAND.get());
+                output.accept(TCItems.DIE_D4.get());
+                output.accept(TCItems.DIE_D6.get());
+                output.accept(TCItems.DIE_D8.get());
+                output.accept(TCItems.DIE_D10.get());
+                output.accept(TCItems.DIE_D12.get());
+                output.accept(TCItems.DIE_D20.get());
+            })
             .build());
 
     private TCCreativeTabs() {

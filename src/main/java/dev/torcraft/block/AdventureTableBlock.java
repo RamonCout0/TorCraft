@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import dev.torcraft.core.grid.GridCoord;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -19,15 +20,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A mesa de aventuras.
+ * O ancora da mesa de aventuras: o bloco central de uma pegada 3x3 no chao.
  *
- * <p>A mesa e um bloco comum de 13/16 de altura. O tabuleiro fica projetado acima
- * dela, mas a <b>interacao acontece na face de cima do bloco</b>: o ponto exato do
- * clique vira a celula.
+ * <p>Colocar este bloco preenche os 8 vizinhos com {@link AdventureTableExtensionBlock}
+ * (ver {@link AdventureTableStructure}). O tabuleiro fica projetado acima dela, mas a
+ * <b>interacao acontece na face de cima dos blocos</b>: o ponto exato do clique, em
+ * qualquer uma das 9 celulas, vira a casa do tabuleiro.
  *
  * <p>Fazer assim custou uma decisao de design e evitou uma classe inteira de
  * problemas — sem mixin, sem hook de input, sem raycast proprio e sem o cliente
@@ -72,15 +75,38 @@ public class AdventureTableBlock extends Block implements EntityBlock {
         return new AdventureTableBlockEntity(pos, state);
     }
 
-    /** Quem colocou a mesa vira o Mestre dela. */
+    /**
+     * Quem colocou a mesa vira o Mestre dela, e a pegada 3x3 tenta se fechar em volta.
+     *
+     * <p>Se as 8 celulas vizinhas nao estiverem livres, a colocacao e desfeita e o
+     * item volta pro jogador: melhor recusar cedo do que deixar uma mesa pela metade.
+     */
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
-        if (!level.isClientSide()
-                && placer instanceof Player player
-                && level.getBlockEntity(pos) instanceof AdventureTableBlockEntity table) {
+        if (level.isClientSide()) {
+            return;
+        }
+        if (level.getBlockEntity(pos) instanceof AdventureTableBlockEntity table && placer instanceof Player player) {
             table.setMaster(player.getUUID());
         }
+        if (!AdventureTableStructure.tryPlace(level, pos)) {
+            level.removeBlock(pos, false);
+            if (placer instanceof Player player) {
+                player.displayClientMessage(Component.translatable("message.torcraft.table.no_space"), true);
+                if (!player.isCreative()) {
+                    player.getInventory().add(new ItemStack(this));
+                }
+            }
+        }
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!level.isClientSide() && !state.is(newState.getBlock())) {
+            AdventureTableStructure.dismantle(level, pos, pos);
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override
@@ -97,12 +123,17 @@ public class AdventureTableBlock extends Block implements EntityBlock {
             return InteractionResult.PASS;
         }
 
-        GridCoord cell = table.cellAt(hit.getLocation());
+        interact(table, player, hit.getLocation());
+        return InteractionResult.CONSUME;
+    }
+
+    /** Compartilhado com {@link AdventureTableExtensionBlock}: qualquer uma das 9 celulas chega aqui. */
+    static void interact(AdventureTableBlockEntity table, Player player, Vec3 hitLocation) {
+        GridCoord cell = table.cellAt(hitLocation);
         if (player.isShiftKeyDown()) {
             table.toggleToken(player, cell);
         } else {
             table.grabOrDrop(player, cell);
         }
-        return InteractionResult.CONSUME;
     }
 }

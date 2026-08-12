@@ -26,6 +26,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Function;
 
 /**
  * O estado de uma mesa: o tabuleiro, quem e o Mestre e quem esta com qual peca na mao.
@@ -36,10 +37,10 @@ import java.util.UUID;
  */
 public class AdventureTableBlockEntity extends BlockEntity {
 
-    /** Largura do holograma em blocos. Duas vezes o bloco, para dar para ler de pe. */
-    public static final double HOLOGRAM_SIZE = 2.0;
+    /** Largura do holograma em blocos. Cobre quase toda a pegada 3x3, com uma margem para dar para ver a borda da mesa. */
+    public static final double HOLOGRAM_SIZE = AdventureTableStructure.SIZE - 0.4;
 
-    /** Altura do plano do holograma acima da base do bloco. */
+    /** Altura do plano do holograma acima da base do bloco ancora. */
     public static final double HOLOGRAM_Y = 1.15;
 
     private static final String KEY_WIDTH = "Width";
@@ -89,17 +90,20 @@ public class AdventureTableBlockEntity extends BlockEntity {
     // ------------------------------------------------------------- interacao
 
     /**
-     * Converte um ponto da face de cima do bloco na celula correspondente.
+     * Converte um ponto da face de cima de qualquer uma das 9 celulas fisicas na
+     * celula correspondente do tabuleiro.
      *
-     * <p>O bloco tem 1x1 de area e o tabuleiro tem N celulas: cada celula ocupa
-     * 1/N do bloco. Fica pequeno para mirar, e por isso o holograma acima existe.
+     * <p>A pegada inteira (3x3 blocos, ancora no centro) tem N x N celulas de
+     * tabuleiro: cada celula ocupa 1/N da pegada. Fica pequeno para mirar, e por
+     * isso o holograma acima existe.
      */
     public GridCoord cellAt(Vec3 hit) {
         BlockPos pos = getBlockPos();
-        double localX = hit.x - pos.getX();
-        double localZ = hit.z - pos.getZ();
-        int cx = Math.clamp((int) (localX * board.width()), 0, board.width() - 1);
-        int cy = Math.clamp((int) (localZ * board.height()), 0, board.height() - 1);
+        double span = AdventureTableStructure.SIZE;
+        double localX = hit.x - (pos.getX() - AdventureTableStructure.RADIUS);
+        double localZ = hit.z - (pos.getZ() - AdventureTableStructure.RADIUS);
+        int cx = Math.clamp((int) (localX / span * board.width()), 0, board.width() - 1);
+        int cy = Math.clamp((int) (localZ / span * board.height()), 0, board.height() - 1);
         return new GridCoord(cx, cy);
     }
 
@@ -112,6 +116,7 @@ public class AdventureTableBlockEntity extends BlockEntity {
             BoardState.Result result = board.move(heldToken, cell);
             if (result.ok()) {
                 held.remove(playerId);
+                TableRegistry.clearActive(playerId);
                 sync();
             } else {
                 // A peca continua na mao: o jogador tenta outra casa sem perder o movimento.
@@ -134,9 +139,39 @@ public class AdventureTableBlockEntity extends BlockEntity {
         }
 
         held.put(playerId, token.id());
+        TableRegistry.setActive(playerId, getBlockPos());
         player.displayClientMessage(
                 Component.translatable("message.torcraft.board.grabbed", token.name()), true);
         sync();
+    }
+
+    /** Troca o tamanho da peca que o jogador esta segurando. */
+    public void resizeHeld(Player player, TokenSize size) {
+        withHeldToken(player, token -> board.replace(token.resized(size)));
+    }
+
+    /** Troca a cor da peca que o jogador esta segurando. */
+    public void recolorHeld(Player player, int color) {
+        withHeldToken(player, token -> board.replace(token.recolored(color)));
+    }
+
+    private void withHeldToken(Player player, Function<Token, BoardState.Result> mutation) {
+        UUID tokenId = held.get(player.getUUID());
+        if (tokenId == null) {
+            feedback(player, "message.torcraft.board.not_holding");
+            return;
+        }
+        Optional<Token> token = board.token(tokenId);
+        if (token.isEmpty()) {
+            feedback(player, "message.torcraft.board.unknown_token");
+            return;
+        }
+        BoardState.Result result = mutation.apply(token.get());
+        if (result.ok()) {
+            sync();
+        } else {
+            feedback(player, result.translationKey());
+        }
     }
 
     /** Clique agachado: cria uma peca na celula vazia, ou remove a que estiver la. */
@@ -152,7 +187,13 @@ public class AdventureTableBlockEntity extends BlockEntity {
             }
             board.remove(token.id());
             // Ninguem pode ficar segurando uma peca que deixou de existir.
-            held.values().removeIf(id -> id.equals(token.id()));
+            held.entrySet().removeIf(entry -> {
+                boolean holdingRemoved = entry.getValue().equals(token.id());
+                if (holdingRemoved) {
+                    TableRegistry.clearActive(entry.getKey());
+                }
+                return holdingRemoved;
+            });
             sync();
             player.displayClientMessage(
                     Component.translatable("message.torcraft.board.removed", token.name()), true);

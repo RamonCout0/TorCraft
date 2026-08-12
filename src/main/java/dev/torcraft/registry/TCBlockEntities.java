@@ -2,6 +2,7 @@ package dev.torcraft.registry;
 
 import dev.torcraft.TorCraft;
 import dev.torcraft.block.AdventureTableBlockEntity;
+import dev.torcraft.block.AdventureTableExtensionBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -18,6 +19,12 @@ public final class TCBlockEntities {
             BLOCK_ENTITIES.register("adventure_table",
                     () -> BlockEntityType.Builder
                             .of(AdventureTableBlockEntity::new, TCBlocks.ADVENTURE_TABLE.get())
+                            .build(null));
+
+    public static final Supplier<BlockEntityType<AdventureTableExtensionBlockEntity>> ADVENTURE_TABLE_EXTENSION =
+            BLOCK_ENTITIES.register("adventure_table_extension",
+                    () -> BlockEntityType.Builder
+                            .of(AdventureTableExtensionBlockEntity::new, TCBlocks.ADVENTURE_TABLE_EXTENSION.get())
                             .build(null));
 
     private TCBlockEntities() {

@@ -3,6 +3,7 @@ package dev.torcraft;
 import dev.torcraft.registry.TCBlockEntities;
 import dev.torcraft.registry.TCBlocks;
 import dev.torcraft.registry.TCCreativeTabs;
+import dev.torcraft.registry.TCEntities;
 import dev.torcraft.registry.TCItems;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -29,6 +30,7 @@ public class TorCraft {
         TCBlocks.register(modBus);
         TCItems.register(modBus);
         TCBlockEntities.register(modBus);
+        TCEntities.register(modBus);
         TCCreativeTabs.register(modBus);
     }
 

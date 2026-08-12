@@ -1,6 +1,14 @@
 {
   "itemGroup.torcraft.main": "TorCraft",
   "block.torcraft.adventure_table": "Mesa de Aventuras",
+  "block.torcraft.adventure_table_extension": "Mesa de Aventuras",
+  "item.torcraft.terrain_wand": "Vara de Terreno",
+  "item.torcraft.die_d4": "Dado d4",
+  "item.torcraft.die_d6": "Dado d6",
+  "item.torcraft.die_d8": "Dado d8",
+  "item.torcraft.die_d10": "Dado d10",
+  "item.torcraft.die_d12": "Dado d12",
+  "item.torcraft.die_d20": "Dado d20",
 
   "command.torcraft.roll.invalid": "Expressao invalida: %s",
   "command.torcraft.roll.result": "%s rolou %s %s = %s",
@@ -14,5 +22,12 @@
   "message.torcraft.board.out_of_bounds": "Nao cabe no tabuleiro.",
   "message.torcraft.board.occupied": "Essa casa ja esta ocupada.",
   "message.torcraft.board.unknown_token": "Essa peca nao existe mais.",
-  "message.torcraft.board.board_full": "O tabuleiro esta cheio."
+  "message.torcraft.board.board_full": "O tabuleiro esta cheio.",
+  "message.torcraft.board.not_holding": "Voce nao esta com nenhuma peca na mao.",
+  "message.torcraft.board.invalid_color": "Cor invalida: %s. Use um hexadecimal como FF8800.",
+
+  "message.torcraft.table.no_space": "Nao ha espaco livre para uma mesa 3x3 aqui.",
+
+  "message.torcraft.terrain.not_master": "So o Mestre desta mesa pode remodelar o terreno.",
+  "message.torcraft.terrain.reset": "O terreno acima da mesa foi preparado."
 }

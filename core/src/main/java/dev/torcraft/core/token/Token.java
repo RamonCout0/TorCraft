@@ -43,6 +43,14 @@ public record Token(UUID id, String name, GridCoord position, int color, TokenSi
         return new Token(id, newName, position, color, size, owner);
     }
 
+    public Token resized(TokenSize newSize) {
+        return new Token(id, name, position, color, newSize, owner);
+    }
+
+    public Token recolored(int newColor) {
+        return new Token(id, name, position, newColor, size, owner);
+    }
+
     /** Sem dono definido, a peca responde ao Mestre. */
     public boolean isMasterControlled() {
         return owner == null;

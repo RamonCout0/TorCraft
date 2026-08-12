@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "torcraft:block/adventure_table_extension" }
+  }
+}

@@ -28,8 +28,13 @@ public final class BoardState {
     /** Teto de pecas por mesa, para uma mesa esquecida nao virar peso no save. */
     public static final int MAX_TOKENS = 256;
 
-    public static final int DEFAULT_WIDTH = 16;
-    public static final int DEFAULT_HEIGHT = 16;
+    /**
+     * 12x12 sobre uma mesa fisica de 3 blocos da cerca de 25cm por celula — apertado,
+     * mas ainda clicavel. Mais fino que isso e a diferenca de mira de um mouse tremido
+     * ja pega a celula vizinha (foi exatamente o que aconteceu com 24x24).
+     */
+    public static final int DEFAULT_WIDTH = 12;
+    public static final int DEFAULT_HEIGHT = 12;
 
     private int width;
     private int height;
